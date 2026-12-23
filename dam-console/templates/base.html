@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="vi" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DAM Console — Database Activity Monitoring</title>
+  <title>DAM Console — Giám sát Hoạt động CSDL</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -40,7 +40,7 @@
 <body class="min-h-screen bg-[#09090B] text-zinc-200 antialiased">
   <header class="sticky top-0 z-30 border-b border-[#27272A] bg-[#111113]">
     <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-2.5">
-      <!-- Brand + Navigation -->
+      <!-- Thương hiệu + Điều hướng -->
       <div class="flex flex-wrap items-center gap-6">
         <div class="flex items-center gap-2.5">
           <div class="flex h-7 w-7 items-center justify-center rounded border border-[#27272A] bg-[#09090B] text-zinc-300">
@@ -61,14 +61,14 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>
             </svg>
-            <span>Activity Stream</span>
+            <span>Luồng Hoạt động</span>
           </a>
           <a href="/alerts" class="inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 {{ 'border-[#27272A] bg-zinc-800/80 text-zinc-100' if active_page == 'alerts' else 'border-transparent text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-200' }}">
             <!-- Lucide alert-triangle (14px, stroke-width 1.5) -->
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>
             </svg>
-            <span>Alert Center</span>
+            <span>Trung tâm Cảnh báo</span>
             <span id="nav-new-alerts" class="hidden rounded-[2px] border border-red-500/25 bg-red-500/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-[#DC2626]">0</span>
           </a>
           <a href="/integrity" class="inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 {{ 'border-[#27272A] bg-zinc-800/80 text-zinc-100' if active_page == 'integrity' else 'border-transparent text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-200' }}">
@@ -76,12 +76,12 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
             </svg>
-            <span>Log Integrity &amp; Control</span>
+            <span>Toàn vẹn &amp; Kiểm soát</span>
           </a>
         </nav>
       </div>
 
-      <!-- Dual-Channel Health Status Badges -->
+      <!-- Trạng thái sức khỏe 2 kênh -->
       <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] tabular-nums">
         <span id="badge-pgaudit" class="inline-flex items-center gap-1.5 rounded-[2px] border border-[#27272A] bg-[#09090B] px-2 py-1 font-medium text-zinc-400">
           <span class="h-1.5 w-1.5 rounded-full bg-zinc-500"></span>
@@ -133,7 +133,7 @@
           : (blk
             ? "inline-flex items-center gap-1.5 rounded-[2px] border border-emerald-500/20 bg-emerald-500/10 px-2 py-1 font-medium text-[#059669]"
             : "inline-flex items-center gap-1.5 rounded-[2px] border border-amber-500/25 bg-amber-500/10 px-2 py-1 font-medium text-[#D97706]");
-        pxEl.innerHTML = `<span class="h-1.5 w-1.5 rounded-full ${!pxOk ? 'bg-[#DC2626]' : (blk ? 'bg-[#059669]' : 'bg-[#D97706]')}"></span><span>PROXY: ${pxOk ? 'ONLINE' : 'OFFLINE'} | BLK ${blk ? 'ON' : 'OFF'}</span>`;
+        pxEl.innerHTML = `<span class="h-1.5 w-1.5 rounded-full ${!pxOk ? 'bg-[#DC2626]' : (blk ? 'bg-[#059669]' : 'bg-[#D97706]')}"></span><span>PROXY: ${pxOk ? 'ONLINE' : 'OFFLINE'} | CHẶN ${blk ? 'BẬT' : 'TẮT'}</span>`;
 
         const vtEl = document.getElementById("badge-vault");
         const vtOk = s.vault_pg === "ONLINE";

@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% block content %}
 <div class="space-y-3">
-  <!-- Header Row -->
+  <!-- Tiêu đề trang -->
   <div class="flex flex-wrap items-center justify-between gap-3">
     <div>
-      <h1 class="text-base font-semibold tracking-tight text-zinc-100">Alert Center</h1>
-      <p class="text-xs text-zinc-500">Rules <span class="font-mono text-zinc-400">R01–R08</span> mapped to PCI-DSS v4.0.1 &amp; MITRE ATT&amp;CK with False Positive triage.</p>
+      <h1 class="text-base font-semibold tracking-tight text-zinc-100">Trung tâm Cảnh báo</h1>
+      <p class="text-xs text-zinc-500">Bộ quy tắc <span class="font-mono text-zinc-400">R01–R08</span> ánh xạ chuẩn <span class="font-mono text-zinc-400">PCI-DSS v4.0.1</span> &amp; <span class="font-mono text-zinc-400">MITRE ATT&amp;CK</span> kèm phân loại báo động giả.</p>
     </div>
     <div class="flex items-center gap-2">
       <a href="/api/v1/alerts/export" class="inline-flex items-center gap-1.5 rounded border border-[#27272A] bg-[#111113] px-2.5 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800/70">
@@ -13,84 +13,84 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
         </svg>
-        <span>Export CSV</span>
+        <span>Xuất CSV</span>
       </a>
       <button onclick="loadAlerts()" class="inline-flex items-center gap-1.5 rounded border border-[#27272A] bg-[#111113] px-2.5 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800/70">
         <!-- Lucide refresh-cw (14px, stroke-width 1.5) -->
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>
         </svg>
-        <span>Refresh</span>
+        <span>Làm mới</span>
       </button>
     </div>
   </div>
 
-  <!-- Compact Horizontal Metrics Strip -->
+  <!-- Metrics Strip -->
   <div class="grid grid-cols-2 divide-y divide-[#27272A] rounded border border-[#27272A] bg-[#111113] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
     <div class="px-3.5 py-2.5">
-      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Total Alerts (Crit / High)</div>
+      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Tổng cảnh báo (Crit / High)</div>
       <div class="mt-0.5 font-mono text-sm font-semibold tabular-nums text-zinc-100">
         <span id="st-total">0</span>
         <span class="ml-1 text-xs font-normal text-zinc-400">(<span id="st-crit" class="text-[#DC2626]">0</span> CRIT, <span id="st-high" class="text-[#D97706]">0</span> HIGH)</span>
       </div>
     </div>
     <div class="px-3.5 py-2.5">
-      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">New Unresolved</div>
+      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Cảnh báo mới chưa xử lý</div>
       <div id="st-new" class="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[#DC2626]">0</div>
     </div>
     <div class="px-3.5 py-2.5">
-      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Detection Latency (Avg / p95)</div>
+      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Độ trễ phát hiện (TB / p95)</div>
       <div class="mt-0.5 font-mono text-sm font-semibold tabular-nums text-zinc-100"><span id="st-avg">0</span> / <span id="st-p95">0</span> <span class="text-xs font-normal text-zinc-500">ms</span></div>
     </div>
     <div class="px-3.5 py-2.5">
-      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">False Positive Rate</div>
+      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Tỷ lệ báo động giả (FP)</div>
       <div class="mt-0.5 font-mono text-sm font-semibold tabular-nums text-zinc-100"><span id="st-fp">0</span>%</div>
     </div>
   </div>
 
-  <!-- Filter Bar -->
+  <!-- Bộ lọc -->
   <div class="flex flex-wrap items-center gap-2 rounded border border-[#27272A] bg-[#111113] p-2.5 text-xs">
     <select id="af-rule" onchange="loadAlerts()" class="rounded border border-[#27272A] bg-[#09090B] px-2.5 py-1.5 font-mono text-zinc-200 focus:border-zinc-500 focus:outline-none">
-      <option value="">All Rules (R01–R08)</option>
-      <option value="R01">R01 — Direct DB Bypass</option>
-      <option value="R02">R02 — Bulk Data Exfiltration</option>
-      <option value="R03">R03 — Brute-Force Login</option>
-      <option value="R04">R04 — Privilege Escalation / DDL</option>
-      <option value="R05">R05 — Off-Hours Access</option>
-      <option value="R06">R06 — SQLi / Syntax Anomaly</option>
-      <option value="R07">R07 — Audit Tampering / Canary Lost</option>
-      <option value="R08">R08 — Log Vault Integrity Tampering</option>
+      <option value="">Tất cả Rule (R01–R08)</option>
+      <option value="R01">R01 — Truy cập đi vòng / Client lạ</option>
+      <option value="R02">R02 — Trích xuất dữ liệu hàng loạt</option>
+      <option value="R03">R03 — Tấn công dò mật khẩu (Brute-Force)</option>
+      <option value="R04">R04 — Leo thang đặc quyền / DDL phá hoại</option>
+      <option value="R05">R05 — Truy cập ngoài giờ hành chính</option>
+      <option value="R06">R06 — Nghi vấn SQLi / Bất thường cú pháp</option>
+      <option value="R07">R07 — Tắt log audit / Mất Heartbeat</option>
+      <option value="R08">R08 — Giả mạo kho log (Vault Tamper)</option>
     </select>
     <select id="af-sev" onchange="loadAlerts()" class="rounded border border-[#27272A] bg-[#09090B] px-2.5 py-1.5 font-mono text-zinc-200 focus:border-zinc-500 focus:outline-none">
-      <option value="">Severity: All</option>
-      <option value="CRITICAL">CRITICAL</option>
-      <option value="HIGH">HIGH</option>
-      <option value="MEDIUM">MEDIUM</option>
-      <option value="LOW">LOW</option>
+      <option value="">Mức độ: Tất cả</option>
+      <option value="CRITICAL">CRITICAL (Nghiêm trọng)</option>
+      <option value="HIGH">HIGH (Cao)</option>
+      <option value="MEDIUM">MEDIUM (Trung bình)</option>
+      <option value="LOW">LOW (Thấp)</option>
     </select>
     <select id="af-stat" onchange="loadAlerts()" class="rounded border border-[#27272A] bg-[#09090B] px-2.5 py-1.5 font-mono text-zinc-200 focus:border-zinc-500 focus:outline-none">
-      <option value="">Status: All</option>
-      <option value="NEW">NEW</option>
-      <option value="ACKNOWLEDGED">ACKNOWLEDGED</option>
-      <option value="FALSE_POSITIVE">FALSE_POSITIVE</option>
-      <option value="RESOLVED">RESOLVED</option>
+      <option value="">Trạng thái: Tất cả</option>
+      <option value="NEW">NEW (Mới)</option>
+      <option value="ACKNOWLEDGED">ACKNOWLEDGED (Đã tiếp nhận)</option>
+      <option value="FALSE_POSITIVE">FALSE_POSITIVE (Báo động giả)</option>
+      <option value="RESOLVED">RESOLVED (Đã xử lý)</option>
     </select>
   </div>
 
-  <!-- High-Density Alerts Table -->
+  <!-- Bảng cảnh báo -->
   <div class="overflow-hidden rounded border border-[#27272A] bg-[#111113]">
     <div class="overflow-x-auto">
       <table class="w-full text-left text-xs tabular-nums">
         <thead class="border-b border-[#27272A] bg-[#09090B] text-[11px] font-medium uppercase tracking-wider text-zinc-500">
           <tr>
             <th class="px-3 py-2">ID</th>
-            <th class="px-3 py-2">Created (UTC)</th>
-            <th class="px-3 py-2">Severity</th>
+            <th class="px-3 py-2">Thời điểm (UTC)</th>
+            <th class="px-3 py-2">Mức độ</th>
             <th class="px-3 py-2">Rule</th>
-            <th class="px-3 py-2">Alert Description</th>
-            <th class="px-3 py-2">Evidence SQL</th>
-            <th class="px-3 py-2">Latency</th>
-            <th class="px-3 py-2">Status</th>
+            <th class="px-3 py-2">Mô tả cảnh báo</th>
+            <th class="px-3 py-2">Câu SQL bằng chứng</th>
+            <th class="px-3 py-2">Độ trễ</th>
+            <th class="px-3 py-2">Trạng thái</th>
           </tr>
         </thead>
         <tbody id="alerts-tbody" class="divide-y divide-[#27272A]"></tbody>
@@ -99,12 +99,12 @@
   </div>
 </div>
 
-<!-- Right Side Drawer for Alert Triage & Evidence -->
+<!-- Ngăn trượt chi tiết & xử lý cảnh báo -->
 <div id="alert-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/70" onclick="if(event.target===this) closeAlertDrawer()">
   <div class="flex h-full w-full max-w-2xl flex-col border-l border-[#27272A] bg-[#111113]">
     <div class="flex items-center justify-between border-b border-[#27272A] px-5 py-3">
       <div>
-        <div id="ad-title" class="font-mono text-sm font-semibold text-zinc-100">Alert #</div>
+        <div id="ad-title" class="font-mono text-sm font-semibold text-zinc-100">Cảnh báo #</div>
         <div id="ad-sub" class="font-mono text-[11px] text-zinc-400"></div>
       </div>
       <button onclick="closeAlertDrawer()" class="inline-flex items-center gap-1 rounded border border-[#27272A] bg-[#09090B] px-2.5 py-1 text-xs font-medium text-zinc-300 hover:bg-zinc-800/70 hover:text-zinc-100">
@@ -112,7 +112,7 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
         </svg>
-        <span>Close</span>
+        <span>Đóng</span>
       </button>
     </div>
 
@@ -120,32 +120,32 @@
       <div class="flex flex-wrap items-center gap-2" id="ad-badges"></div>
 
       <div>
-        <div class="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-500">Alert Description</div>
+        <div class="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-500">Chi tiết cảnh báo</div>
         <div id="ad-desc" class="rounded border border-[#27272A] bg-[#09090B] p-3 text-xs leading-relaxed text-zinc-200"></div>
       </div>
 
       <div id="ad-sql-wrap">
-        <div class="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-500">Evidence SQL (Masked)</div>
+        <div class="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-500">Câu truy vấn bằng chứng (đã che)</div>
         <pre id="ad-sql" class="overflow-x-auto whitespace-pre-wrap break-words rounded border border-[#27272A] bg-[#09090B] p-3 font-mono text-xs leading-relaxed text-zinc-200"></pre>
       </div>
 
       <div>
-        <div class="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-500">Threat Mapping &amp; Telemetry</div>
+        <div class="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-500">Ánh xạ mối đe dọa &amp; Thông số</div>
         <div id="ad-meta" class="grid grid-cols-2 gap-x-4 gap-y-2 rounded border border-[#27272A] bg-[#09090B] p-3 font-mono tabular-nums"></div>
       </div>
 
       <div id="ad-raw-wrap" class="hidden">
-        <div class="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-500">Structured Evidence Payload</div>
+        <div class="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-500">Dữ liệu bằng chứng (JSON)</div>
         <pre id="ad-raw" class="max-h-48 overflow-auto rounded border border-[#27272A] bg-[#09090B] p-3 font-mono text-[11px] text-zinc-400"></pre>
       </div>
 
       <div class="space-y-3 border-t border-[#27272A] pt-4">
-        <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Incident Triage</div>
-        <input id="ad-note" placeholder="Enter analyst triage note..." class="w-full rounded border border-[#27272A] bg-[#09090B] px-3 py-1.5 text-xs text-zinc-100 placeholder-zinc-500 focus:border-zinc-500 focus:outline-none" />
+        <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Phân loại &amp; Xử lý sự cố</div>
+        <input id="ad-note" placeholder="Nhập ghi chú xử lý của quản trị viên..." class="w-full rounded border border-[#27272A] bg-[#09090B] px-3 py-1.5 text-xs text-zinc-100 placeholder-zinc-500 focus:border-zinc-500 focus:outline-none" />
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="triageFromDrawer('ACKNOWLEDGED')" class="rounded border border-[#27272A] bg-[#09090B] px-3 py-1.5 text-xs font-medium text-[#D97706] hover:bg-zinc-800/70">Acknowledge</button>
-          <button onclick="triageFromDrawer('FALSE_POSITIVE')" class="rounded border border-[#27272A] bg-[#09090B] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800/70">Mark False Positive</button>
-          <button onclick="triageFromDrawer('RESOLVED')" class="rounded border border-[#27272A] bg-[#09090B] px-3 py-1.5 text-xs font-medium text-[#059669] hover:bg-zinc-800/70">Resolve</button>
+          <button onclick="triageFromDrawer('ACKNOWLEDGED')" class="rounded border border-[#27272A] bg-[#09090B] px-3 py-1.5 text-xs font-medium text-[#D97706] hover:bg-zinc-800/70">Tiếp nhận xử lý</button>
+          <button onclick="triageFromDrawer('FALSE_POSITIVE')" class="rounded border border-[#27272A] bg-[#09090B] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800/70">Đánh dấu Báo động giả</button>
+          <button onclick="triageFromDrawer('RESOLVED')" class="rounded border border-[#27272A] bg-[#09090B] px-3 py-1.5 text-xs font-medium text-[#059669] hover:bg-zinc-800/70">Đã khắc phục</button>
         </div>
       </div>
     </div>
@@ -167,6 +167,13 @@
     ACKNOWLEDGED: "border-amber-500/25 bg-amber-500/10 text-[#D97706]",
     FALSE_POSITIVE: "border-[#27272A] bg-[#09090B] text-zinc-400",
     RESOLVED: "border-emerald-500/20 bg-emerald-500/10 text-[#059669]",
+  };
+
+  const STAT_LABEL = {
+    NEW: "MỚI",
+    ACKNOWLEDGED: "ĐÃ TIẾP NHẬN",
+    FALSE_POSITIVE: "BÁO ĐỘNG GIẢ",
+    RESOLVED: "ĐÃ XỬ LÝ",
   };
 
   let alertMap = {};
@@ -201,7 +208,7 @@
     alertMap = {};
 
     if (!data.items.length) {
-      tbody.innerHTML = '<tr><td colspan="8" class="px-3 py-8 text-center text-xs text-zinc-500">No alerts match the active filters.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="8" class="px-3 py-8 text-center text-xs text-zinc-500">Không có cảnh báo nào khớp với bộ lọc hiện tại.</td></tr>';
       return;
     }
 
@@ -209,6 +216,7 @@
       alertMap[a.id] = a;
       const sevCls = SEV_CLS[a.severity] || SEV_CLS.HIGH;
       const statCls = STAT_CLS[a.status] || STAT_CLS.NEW;
+      const statLabel = STAT_LABEL[a.status] || a.status;
       const sqlText = a.evidence?.masked_sql || "—";
       const created = String(a.created_at || "").replace("T", " ").slice(0, 19);
 
@@ -221,7 +229,7 @@
           <td class="max-w-sm truncate px-3 py-2 text-zinc-200"><span class="font-medium text-zinc-100">${escapeHtml(a.rule_name)}</span> <span class="text-zinc-400">— ${escapeHtml(a.description)}</span></td>
           <td class="max-w-xs truncate px-3 py-2 font-mono text-zinc-400">${escapeHtml(sqlText)}</td>
           <td class="whitespace-nowrap px-3 py-2 font-mono text-zinc-400">${a.detection_latency_ms !== null && a.detection_latency_ms !== undefined ? `${a.detection_latency_ms} ms` : "—"}</td>
-          <td class="whitespace-nowrap px-3 py-2"><span class="rounded-[2px] border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${statCls}">${escapeHtml(a.status)}</span></td>
+          <td class="whitespace-nowrap px-3 py-2"><span class="rounded-[2px] border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${statCls}">${escapeHtml(statLabel)}</span></td>
         </tr>`;
     }).join("");
 
@@ -231,14 +239,15 @@
   }
 
   function renderAlertDrawer(a) {
-    document.getElementById("ad-title").textContent = `Alert #${a.id} · ${a.rule_id} — ${a.rule_name}`;
-    document.getElementById("ad-sub").textContent = `Created ${a.created_at} | Event #${a.event_id ?? "N/A"}`;
+    document.getElementById("ad-title").textContent = `Cảnh báo #${a.id} · ${a.rule_id} — ${a.rule_name}`;
+    document.getElementById("ad-sub").textContent = `Tạo lúc ${a.created_at} | Sự kiện #${a.event_id ?? "N/A"}`;
 
     const sevCls = SEV_CLS[a.severity] || SEV_CLS.HIGH;
     const statCls = STAT_CLS[a.status] || STAT_CLS.NEW;
+    const statLabel = STAT_LABEL[a.status] || a.status;
     const badges = [
       `<span class="rounded-[2px] border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${sevCls}">${escapeHtml(a.severity)}</span>`,
-      `<span class="rounded-[2px] border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${statCls}">${escapeHtml(a.status)}</span>`,
+      `<span class="rounded-[2px] border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${statCls}">${escapeHtml(statLabel)}</span>`,
     ];
     if (a.compliance) badges.push(`<span class="rounded-[2px] border border-[#27272A] bg-[#09090B] px-1.5 py-0.5 font-mono text-[10px] text-zinc-300">${escapeHtml(a.compliance)}</span>`);
     if (a.mitre_attack) badges.push(`<span class="rounded-[2px] border border-[#27272A] bg-[#09090B] px-1.5 py-0.5 font-mono text-[10px] text-zinc-300">MITRE ${escapeHtml(a.mitre_attack)}</span>`);
@@ -257,10 +266,10 @@
     document.getElementById("ad-meta").innerHTML = `
       <div><span class="text-zinc-500">rule_id:</span> <span class="text-zinc-200">${escapeHtml(a.rule_id)}</span></div>
       <div><span class="text-zinc-500">event_id:</span> <span class="text-zinc-200">${a.event_id ?? "N/A"}</span></div>
-      <div><span class="text-zinc-500">detection_latency_ms:</span> <span class="text-zinc-200">${a.detection_latency_ms ?? "—"}</span></div>
+      <div><span class="text-zinc-500">Độ trễ phát hiện:</span> <span class="text-zinc-200">${a.detection_latency_ms !== null && a.detection_latency_ms !== undefined ? `${a.detection_latency_ms} ms` : "—"}</span></div>
       <div><span class="text-zinc-500">rows_affected:</span> <span class="text-zinc-200">${a.evidence?.rows_affected ?? "—"}</span></div>
-      <div><span class="text-zinc-500">compliance:</span> <span class="text-zinc-200">${escapeHtml(a.compliance || "—")}</span></div>
-      <div><span class="text-zinc-500">mitre_attack:</span> <span class="text-zinc-200">${escapeHtml(a.mitre_attack || "—")}</span></div>
+      <div><span class="text-zinc-500">Tuân thủ:</span> <span class="text-zinc-200">${escapeHtml(a.compliance || "—")}</span></div>
+      <div><span class="text-zinc-500">MITRE ATT&CK:</span> <span class="text-zinc-200">${escapeHtml(a.mitre_attack || "—")}</span></div>
     `;
 
     const rawWrap = document.getElementById("ad-raw-wrap");

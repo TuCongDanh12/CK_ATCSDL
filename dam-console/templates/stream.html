@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% block content %}
 <div class="space-y-3">
-  <!-- Header Row -->
+  <!-- Tiêu đề trang -->
   <div class="flex flex-wrap items-center justify-between gap-3">
     <div>
-      <h1 class="text-base font-semibold tracking-tight text-zinc-100">Live DBMS Activity Stream</h1>
-      <p class="text-xs text-zinc-500">Dual-channel 2s correlation stream combining PostgreSQL <span class="font-mono text-zinc-400">PGAUDIT</span> logs and <span class="font-mono text-zinc-400">WIRE_PROXY</span> frames.</p>
+      <h1 class="text-base font-semibold tracking-tight text-zinc-100">Luồng Hoạt động CSDL Trực tiếp</h1>
+      <p class="text-xs text-zinc-500">Hợp nhất 2 kênh log <span class="font-mono text-zinc-400">PGAUDIT</span> và <span class="font-mono text-zinc-400">WIRE_PROXY</span> theo cửa sổ thời gian 2 giây.</p>
     </div>
     <div class="flex items-center gap-2">
       <button onclick="loadEvents()" class="inline-flex items-center gap-1.5 rounded border border-[#27272A] bg-[#111113] px-2.5 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800/70">
@@ -13,49 +13,49 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>
         </svg>
-        <span>Refresh</span>
+        <span>Làm mới</span>
       </button>
     </div>
   </div>
 
-  <!-- Compact Horizontal Metrics Strip -->
+  <!-- Metrics Strip -->
   <div class="grid grid-cols-2 divide-y divide-[#27272A] rounded border border-[#27272A] bg-[#111113] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
     <div class="px-3.5 py-2.5">
-      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Total Matched Events</div>
+      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Tổng sự kiện khớp lọc</div>
       <div id="total-count" class="mt-0.5 font-mono text-sm font-semibold tabular-nums text-zinc-100">0</div>
     </div>
     <div class="px-3.5 py-2.5">
-      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Correlated / Window</div>
+      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Đã hợp nhất / Cửa sổ</div>
       <div class="mt-0.5 font-mono text-sm font-semibold tabular-nums text-zinc-100"><span id="ms-corr-count">0</span> <span class="text-xs font-normal text-zinc-500">/ 2000ms</span></div>
     </div>
     <div class="px-3.5 py-2.5">
-      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Proxy Blocked Total</div>
+      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Tổng lệnh bị Proxy chặn</div>
       <div id="ms-proxy-blocked" class="mt-0.5 font-mono text-sm font-semibold tabular-nums text-zinc-100">0</div>
     </div>
     <div class="px-3.5 py-2.5">
-      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Masked Payloads (Page)</div>
+      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Bản ghi đã che dữ liệu (trang)</div>
       <div id="ms-masked-count" class="mt-0.5 font-mono text-sm font-semibold tabular-nums text-zinc-100">0</div>
     </div>
   </div>
 
-  <!-- Filter Bar -->
+  <!-- Bộ lọc -->
   <div class="grid grid-cols-1 gap-2 rounded border border-[#27272A] bg-[#111113] p-2.5 sm:grid-cols-3 lg:grid-cols-6">
     <div class="relative lg:col-span-2">
       <!-- Lucide search (14px, stroke-width 1.5) -->
       <svg class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-500" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
       </svg>
-      <input id="f-search" oninput="loadEvents()" placeholder="Search masked SQL, table, object..." class="w-full rounded border border-[#27272A] bg-[#09090B] py-1.5 pl-8 pr-2.5 font-mono text-xs text-zinc-100 placeholder-zinc-500 focus:border-zinc-500 focus:outline-none" />
+      <input id="f-search" oninput="loadEvents()" placeholder="Tìm câu SQL đã che, tên bảng..." class="w-full rounded border border-[#27272A] bg-[#09090B] py-1.5 pl-8 pr-2.5 font-mono text-xs text-zinc-100 placeholder-zinc-500 focus:border-zinc-500 focus:outline-none" />
     </div>
     <select id="f-channel" onchange="loadEvents()" class="rounded border border-[#27272A] bg-[#09090B] px-2.5 py-1.5 font-mono text-xs text-zinc-200 focus:border-zinc-500 focus:outline-none">
-      <option value="">Channel: All</option>
-      <option value="CORRELATED">CORRELATED</option>
+      <option value="">Kênh: Tất cả</option>
+      <option value="CORRELATED">CORRELATED (Hợp nhất)</option>
       <option value="PGAUDIT">PGAUDIT</option>
       <option value="WIRE_PROXY">WIRE_PROXY</option>
     </select>
-    <input id="f-user" oninput="loadEvents()" placeholder="db_user (e.g. app_svc)" class="rounded border border-[#27272A] bg-[#09090B] px-2.5 py-1.5 font-mono text-xs text-zinc-100 placeholder-zinc-500 focus:border-zinc-500 focus:outline-none" />
+    <input id="f-user" oninput="loadEvents()" placeholder="db_user (vd: app_svc)" class="rounded border border-[#27272A] bg-[#09090B] px-2.5 py-1.5 font-mono text-xs text-zinc-100 placeholder-zinc-500 focus:border-zinc-500 focus:outline-none" />
     <select id="f-class" onchange="loadEvents()" class="rounded border border-[#27272A] bg-[#09090B] px-2.5 py-1.5 font-mono text-xs text-zinc-200 focus:border-zinc-500 focus:outline-none">
-      <option value="">Class: All</option>
+      <option value="">Loại lệnh: Tất cả</option>
       <option value="READ">READ</option>
       <option value="WRITE">WRITE</option>
       <option value="DDL">DDL</option>
@@ -66,29 +66,29 @@
     <div class="flex items-center gap-4 px-1 font-mono text-[11px] text-zinc-300">
       <label class="inline-flex cursor-pointer items-center gap-1.5">
         <input type="checkbox" id="f-blocked" onchange="loadEvents()" class="h-3.5 w-3.5 rounded-[2px] border-[#27272A] bg-[#09090B] accent-zinc-300" />
-        <span>BLOCKED</span>
+        <span>ĐÃ CHẶN</span>
       </label>
       <label class="inline-flex cursor-pointer items-center gap-1.5">
         <input type="checkbox" id="f-masked" onchange="loadEvents()" class="h-3.5 w-3.5 rounded-[2px] border-[#27272A] bg-[#09090B] accent-zinc-300" />
-        <span>MASKED</span>
+        <span>ĐÃ CHE</span>
       </label>
     </div>
   </div>
 
-  <!-- High-Density Log Table -->
+  <!-- Bảng sự kiện -->
   <div class="overflow-hidden rounded border border-[#27272A] bg-[#111113]">
     <div class="overflow-x-auto">
       <table class="w-full text-left text-xs tabular-nums">
         <thead class="border-b border-[#27272A] bg-[#09090B] text-[11px] font-medium uppercase tracking-wider text-zinc-500">
           <tr>
-            <th class="px-3 py-2">Seq</th>
-            <th class="px-3 py-2">Time (UTC)</th>
-            <th class="px-3 py-2">Channel</th>
-            <th class="px-3 py-2">User / App</th>
-            <th class="px-3 py-2">Client IP</th>
-            <th class="px-3 py-2">Command / Object</th>
-            <th class="px-3 py-2">Rows</th>
-            <th class="px-3 py-2">Masked SQL Statement</th>
+            <th class="px-3 py-2">STT</th>
+            <th class="px-3 py-2">Thời gian (UTC)</th>
+            <th class="px-3 py-2">Kênh thu thập</th>
+            <th class="px-3 py-2">User / Ứng dụng</th>
+            <th class="px-3 py-2">IP nguồn</th>
+            <th class="px-3 py-2">Lệnh / Đối tượng</th>
+            <th class="px-3 py-2">Số dòng</th>
+            <th class="px-3 py-2">Câu SQL (đã che nhạy cảm)</th>
           </tr>
         </thead>
         <tbody id="events-tbody" class="divide-y divide-[#27272A]"></tbody>
@@ -97,12 +97,12 @@
   </div>
 </div>
 
-<!-- Right Side Drawer -->
+<!-- Ngăn trượt chi tiết bên phải -->
 <div id="detail-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/70" onclick="if(event.target===this) closeDrawer()">
   <div class="flex h-full w-full max-w-2xl flex-col border-l border-[#27272A] bg-[#111113]">
     <div class="flex items-center justify-between border-b border-[#27272A] px-5 py-3">
       <div>
-        <div id="d-title" class="font-mono text-sm font-semibold text-zinc-100">Event #</div>
+        <div id="d-title" class="font-mono text-sm font-semibold text-zinc-100">Sự kiện #</div>
         <div id="d-sub" class="font-mono text-[11px] text-zinc-400"></div>
       </div>
       <button onclick="closeDrawer()" class="inline-flex items-center gap-1 rounded border border-[#27272A] bg-[#09090B] px-2.5 py-1 text-xs font-medium text-zinc-300 hover:bg-zinc-800/70 hover:text-zinc-100">
@@ -110,30 +110,30 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
         </svg>
-        <span>Close</span>
+        <span>Đóng</span>
       </button>
     </div>
 
     <div class="flex-1 space-y-4 overflow-y-auto p-5 text-xs">
       <div>
-        <div class="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-500">Masked SQL Statement</div>
+        <div class="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-500">Câu truy vấn SQL (đã che)</div>
         <pre id="d-sql" class="overflow-x-auto whitespace-pre-wrap break-words rounded border border-[#27272A] bg-[#09090B] p-3 font-mono text-xs leading-relaxed text-zinc-200"></pre>
       </div>
 
       <div>
-        <div class="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-500">DBMS &amp; Session Metadata</div>
+        <div class="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-500">Siêu dữ liệu DBMS &amp; Phiên kết nối</div>
         <div id="d-meta" class="grid grid-cols-2 gap-x-4 gap-y-2 rounded border border-[#27272A] bg-[#09090B] p-3 font-mono tabular-nums"></div>
       </div>
 
       <div>
-        <div class="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-500">Tamper-Evident Hash Chain (HMAC-SHA256)</div>
+        <div class="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-500">Chuỗi băm chống giả mạo (HMAC-SHA256)</div>
         <div class="space-y-2.5 rounded border border-[#27272A] bg-[#09090B] p-3 font-mono text-[11px]">
           <div>
-            <div class="text-zinc-500">prev_hmac</div>
+            <div class="text-zinc-500">prev_hmac (mắt xích trước)</div>
             <div id="d-prev" class="mt-0.5 break-all text-zinc-400"></div>
           </div>
           <div class="border-t border-[#27272A] pt-2">
-            <div class="text-zinc-500">curr_hmac</div>
+            <div class="text-zinc-500">curr_hmac (chữ ký bản ghi hiện tại)</div>
             <div id="d-curr" class="mt-0.5 break-all text-zinc-100"></div>
           </div>
         </div>
@@ -199,7 +199,7 @@
     const tbody = document.getElementById("events-tbody");
     eventMap = {};
     if (!data.items.length) {
-      tbody.innerHTML = '<tr><td colspan="8" class="px-3 py-8 text-center text-xs text-zinc-500">No DBMS activity events match the active filters.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="8" class="px-3 py-8 text-center text-xs text-zinc-500">Không có sự kiện nào khớp với bộ lọc hiện tại.</td></tr>';
       return;
     }
 
@@ -230,7 +230,7 @@
   function openDrawer(id) {
     const ev = eventMap[id];
     if (!ev) return;
-    document.getElementById("d-title").textContent = `Event #${ev.event_id} · ${ev.source_channel}`;
+    document.getElementById("d-title").textContent = `Sự kiện #${ev.event_id} · ${ev.source_channel}`;
     document.getElementById("d-sub").textContent = `${ev.audit_class || "N/A"} | ${ev.command_type || "N/A"} | ${ev.event_time_utc}`;
     document.getElementById("d-sql").innerHTML = formatMaskedSql(ev.masked_sql);
     document.getElementById("d-prev").textContent = ev.prev_hmac;
@@ -241,8 +241,8 @@
       <div><span class="text-zinc-500">client_ip:</span> <span class="text-zinc-200">${escapeHtml(ev.client_ip || "—")}</span></div>
       <div><span class="text-zinc-500">application_name:</span> <span class="text-zinc-200">${escapeHtml(ev.application_name || "—")}</span></div>
       <div><span class="text-zinc-500">rows_affected:</span> <span class="text-zinc-200">${ev.rows_affected !== null ? ev.rows_affected : "NULL"}</span></div>
-      <div><span class="text-zinc-500">blocked_by_proxy:</span> <span class="${ev.blocked_by_proxy ? 'text-[#DC2626] font-semibold' : 'text-zinc-200'}">${ev.blocked_by_proxy}</span></div>
-      <div><span class="text-zinc-500">masking_applied:</span> <span class="${ev.masking_applied ? 'text-[#D97706] font-semibold' : 'text-zinc-200'}">${ev.masking_applied}</span></div>
+      <div><span class="text-zinc-500">blocked_by_proxy:</span> <span class="${ev.blocked_by_proxy ? 'text-[#DC2626] font-semibold' : 'text-zinc-200'}">${ev.blocked_by_proxy ? "Có (Bị chặn)" : "Không"}</span></div>
+      <div><span class="text-zinc-500">masking_applied:</span> <span class="${ev.masking_applied ? 'text-[#D97706] font-semibold' : 'text-zinc-200'}">${ev.masking_applied ? "Có (Đã che)" : "Không"}</span></div>
       <div><span class="text-zinc-500">sqlstate_error:</span> <span class="text-zinc-200">${escapeHtml(ev.sqlstate_error || "00000")}</span></div>
     `;
     const d = document.getElementById("detail-drawer");

@@ -1,78 +1,78 @@
 {% extends "base.html" %}
 {% block content %}
 <div class="space-y-4">
-  <!-- Header Row -->
+  <!-- Tiêu đề trang -->
   <div class="flex flex-wrap items-center justify-between gap-3">
     <div>
-      <h1 class="text-base font-semibold tracking-tight text-zinc-100">Log Integrity &amp; Proxy Control</h1>
-      <p class="text-xs text-zinc-500">HMAC-SHA256 chain verification, external anchor reconciliation, heartbeat canary checks, and Wire Proxy inline enforcement.</p>
+      <h1 class="text-base font-semibold tracking-tight text-zinc-100">Toàn vẹn Log &amp; Kiểm soát Proxy</h1>
+      <p class="text-xs text-zinc-500">Kiểm chứng chuỗi <span class="font-mono text-zinc-400">HMAC-SHA256</span>, đối chiếu mốc ngoài DB, kiểm tra Heartbeat Canary và bật/tắt chặn DDL trên Wire Proxy.</p>
     </div>
     <div class="flex items-center gap-2">
-      <button onclick="writeAnchorNow()" class="rounded border border-[#27272A] bg-[#111113] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800/70">Write Anchor Now</button>
+      <button onclick="writeAnchorNow()" class="rounded border border-[#27272A] bg-[#111113] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800/70">Ghi mốc Anchor ngay</button>
       <button onclick="runVerify()" class="inline-flex items-center gap-1.5 rounded border border-zinc-200 bg-zinc-100 px-3 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-zinc-200">
         <!-- Lucide shield-check (14px, stroke-width 1.5) -->
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>
         </svg>
-        <span>Verify HMAC &amp; Anchors</span>
+        <span>Kiểm chứng HMAC &amp; Anchors</span>
       </button>
     </div>
   </div>
 
-  <!-- Compact Horizontal Metrics Strip -->
+  <!-- Metrics Strip -->
   <div class="grid grid-cols-2 divide-y divide-[#27272A] rounded border border-[#27272A] bg-[#111113] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
     <div class="px-3.5 py-2.5">
-      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Chain Integrity</div>
-      <div id="ms-chain-status" class="mt-0.5 font-mono text-sm font-semibold tabular-nums text-zinc-300">PENDING</div>
+      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Trạng thái chuỗi băm</div>
+      <div id="ms-chain-status" class="mt-0.5 font-mono text-sm font-semibold tabular-nums text-zinc-300">ĐANG CHỜ</div>
     </div>
     <div class="px-3.5 py-2.5">
-      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Verified Events</div>
+      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Sự kiện hợp lệ</div>
       <div id="ms-verified-events" class="mt-0.5 font-mono text-sm font-semibold tabular-nums text-zinc-100">0 / 0</div>
     </div>
     <div class="px-3.5 py-2.5">
-      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">External Anchors</div>
+      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Mốc Anchor ngoài DB</div>
       <div id="ms-verified-anchors" class="mt-0.5 font-mono text-sm font-semibold tabular-nums text-zinc-100">0 / 0</div>
     </div>
     <div class="px-3.5 py-2.5">
-      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Proxy Blocking / Blocked</div>
+      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Chặn chủ động / Số lệnh bị chặn</div>
       <div class="mt-0.5 font-mono text-sm font-semibold tabular-nums text-zinc-100"><span id="blk-state-mini">...</span> <span class="text-zinc-500">|</span> <span id="blk-count">0</span></div>
     </div>
   </div>
 
-  <!-- Block 1: Inline Blocking Control + Heartbeat Canary -->
+  <!-- Khối 1: Chặn chủ động + Heartbeat Canary -->
   <div class="grid gap-4 lg:grid-cols-2">
     <section class="rounded border border-[#27272A] bg-[#111113] p-4">
       <div class="flex items-start justify-between gap-2 border-b border-[#27272A] pb-3">
         <div>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-200">1A. Inline Blocking Control (<span class="font-mono normal-case text-zinc-400">dam-proxy:5433</span>)</h2>
-          <p class="mt-1 text-xs text-zinc-500">Blocks <span class="font-mono text-zinc-400">DROP TABLE / DATABASE / SCHEMA</span> and <span class="font-mono text-zinc-400">TRUNCATE</span> at Wire Protocol v3 returning SQLSTATE <span class="font-mono text-zinc-400">42501</span>.</p>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-200">1A. Kiểm soát chặn chủ động (<span class="font-mono normal-case text-zinc-400">dam-proxy:5433</span>)</h2>
+          <p class="mt-1 text-xs text-zinc-500">Chặn trực tiếp lệnh <span class="font-mono text-zinc-400">DROP TABLE / DATABASE / SCHEMA</span> và <span class="font-mono text-zinc-400">TRUNCATE</span> ở tầng Wire Protocol v3, trả về <span class="font-mono text-zinc-400">SQLSTATE 42501</span>.</p>
         </div>
       </div>
       <div class="mt-3 flex flex-wrap items-center justify-between gap-3 rounded border border-[#27272A] bg-[#09090B] p-3">
         <div>
-          <div class="text-[11px] uppercase tracking-wider text-zinc-500">Active Mode</div>
+          <div class="text-[11px] uppercase tracking-wider text-zinc-500">Chế độ hiện tại</div>
           <div id="blk-state" class="mt-0.5 font-mono text-sm font-semibold text-zinc-200">...</div>
         </div>
         <div class="flex gap-2">
-          <button onclick="toggleBlocking(true)" class="rounded border border-[#27272A] bg-[#111113] px-3 py-1.5 text-xs font-medium text-zinc-100 hover:bg-zinc-800/70">Enable Blocking ON</button>
-          <button onclick="toggleBlocking(false)" class="rounded border border-[#27272A] bg-[#111113] px-3 py-1.5 text-xs font-medium text-zinc-400 hover:bg-zinc-800/70 hover:text-zinc-200">Turn OFF</button>
+          <button onclick="toggleBlocking(true)" class="rounded border border-[#27272A] bg-[#111113] px-3 py-1.5 text-xs font-medium text-zinc-100 hover:bg-zinc-800/70">Bật chặn DDL</button>
+          <button onclick="toggleBlocking(false)" class="rounded border border-[#27272A] bg-[#111113] px-3 py-1.5 text-xs font-medium text-zinc-400 hover:bg-zinc-800/70 hover:text-zinc-200">Tắt chặn</button>
         </div>
       </div>
     </section>
 
     <section class="rounded border border-[#27272A] bg-[#111113] p-4">
       <div class="border-b border-[#27272A] pb-3">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-200">1B. Heartbeat Canary Checks (10s interval / 25s R07)</h2>
-        <p class="mt-1 text-xs text-zinc-500">Detects OS-level or DBA <span class="font-mono text-zinc-400">pgaudit</span> suppression within 25 seconds.</p>
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-200">1B. Kiểm tra Heartbeat Canary (chu kỳ 10s / ngưỡng 25s R07)</h2>
+        <p class="mt-1 text-xs text-zinc-500">Phát hiện DBA tắt <span class="font-mono text-zinc-400">pgaudit</span> hoặc xóa log ở tầng OS trong vòng 25 giây.</p>
       </div>
       <div class="mt-3 overflow-x-auto rounded border border-[#27272A] bg-[#09090B]">
         <table class="w-full text-left text-xs tabular-nums">
           <thead class="border-b border-[#27272A] text-[11px] font-medium uppercase tracking-wider text-zinc-500">
             <tr>
-              <th class="px-3 py-2">Canary ID</th>
-              <th class="px-3 py-2">Sent At (UTC)</th>
-              <th class="px-3 py-2">PGAUDIT Seen</th>
-              <th class="px-3 py-2">Status</th>
+              <th class="px-3 py-2">Mã Canary</th>
+              <th class="px-3 py-2">Thời gian gửi (UTC)</th>
+              <th class="px-3 py-2">Thấy trên pgaudit</th>
+              <th class="px-3 py-2">Trạng thái</th>
             </tr>
           </thead>
           <tbody id="canary-tbody" class="divide-y divide-[#27272A] font-mono"></tbody>
@@ -81,26 +81,26 @@
     </section>
   </div>
 
-  <!-- Block 2: Verify HMAC & External Anchors -->
+  <!-- Khối 2: Kiểm chứng HMAC & External Anchors -->
   <section class="space-y-3 rounded border border-[#27272A] bg-[#111113] p-4">
     <div class="border-b border-[#27272A] pb-3">
-      <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-200">2. HMAC-SHA256 Hash Chain &amp; External Anchor Verification (<span class="font-mono normal-case text-zinc-400">/anchor/anchors.jsonl</span>)</h2>
-      <p class="mt-1 text-xs text-zinc-500">Detects <span class="font-mono text-zinc-400">ROW_DELETED</span>, <span class="font-mono text-zinc-400">CONTENT_MODIFIED</span>, and <span class="font-mono text-zinc-400">ANCHOR_MISMATCH</span>; raises <span class="font-mono text-zinc-400">R08</span> on tamper.</p>
+      <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-200">2. Kiểm chứng chuỗi HMAC-SHA256 &amp; Mốc Anchor (<span class="font-mono normal-case text-zinc-400">/anchor/anchors.jsonl</span>)</h2>
+      <p class="mt-1 text-xs text-zinc-500">Phát hiện xóa dòng (<span class="font-mono text-zinc-400">ROW_DELETED</span>), sửa nội dung (<span class="font-mono text-zinc-400">CONTENT_MODIFIED</span>), sai lệch mốc (<span class="font-mono text-zinc-400">ANCHOR_MISMATCH</span>) và sinh cảnh báo <span class="font-mono text-zinc-400">R08</span>.</p>
     </div>
 
     <div id="verify-banner" class="rounded border border-[#27272A] bg-[#09090B] p-3 text-xs text-zinc-300">
-      Run verification to validate all vault records against external anchors.
+      Nhấn &quot;Kiểm chứng HMAC &amp; Anchors&quot; để xác thực toàn bộ dữ liệu trong kho Vault.
     </div>
 
     <div class="overflow-x-auto rounded border border-[#27272A] bg-[#09090B]">
       <table class="w-full text-left text-xs tabular-nums">
         <thead class="border-b border-[#27272A] text-[11px] font-medium uppercase tracking-wider text-zinc-500">
           <tr>
-            <th class="px-3 py-2">Anchor ID</th>
-            <th class="px-3 py-2">Event ID</th>
+            <th class="px-3 py-2">Mã Anchor</th>
+            <th class="px-3 py-2">Mã Sự kiện</th>
             <th class="px-3 py-2">Event HMAC</th>
             <th class="px-3 py-2">Anchor HMAC</th>
-            <th class="px-3 py-2">Timestamp (UTC)</th>
+            <th class="px-3 py-2">Thời gian (UTC)</th>
           </tr>
         </thead>
         <tbody id="anchors-tbody" class="divide-y divide-[#27272A] font-mono"></tbody>
@@ -108,19 +108,19 @@
     </div>
   </section>
 
-  <!-- Block 3: YAML Rules & Whitelist + Reload -->
+  <!-- Khối 3: Cấu hình Rule YAML & Reload -->
   <section class="space-y-3 rounded border border-[#27272A] bg-[#111113] p-4">
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#27272A] pb-3">
       <div>
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-200">3. Active Rules &amp; Whitelist (<span class="font-mono normal-case text-zinc-400">rules_config.yaml</span>)</h2>
-        <p class="mt-1 text-xs text-zinc-500">Hot-reload YAML thresholds and business-hour policies without restarting containers.</p>
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-200">3. Bộ quy tắc &amp; Whitelist đang áp dụng (<span class="font-mono normal-case text-zinc-400">rules_config.yaml</span>)</h2>
+        <p class="mt-1 text-xs text-zinc-500">Nạp lại cấu hình ngưỡng và giờ hành chính ngay lập tức mà không cần khởi động lại container.</p>
       </div>
       <button onclick="reloadRules()" class="inline-flex items-center gap-1.5 rounded border border-[#27272A] bg-[#09090B] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800/70">
         <!-- Lucide refresh-cw (14px, stroke-width 1.5) -->
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>
         </svg>
-        <span>Reload rules_config.yaml</span>
+        <span>Nạp lại rules_config.yaml</span>
       </button>
     </div>
     <pre id="rules-pre" class="max-h-72 overflow-auto rounded border border-[#27272A] bg-[#09090B] p-3 font-mono text-[11px] leading-relaxed text-zinc-300"></pre>
@@ -140,11 +140,11 @@
       const s = await stRes.json();
       const on = Boolean(s.wire_proxy?.inline_blocking);
       const blkEl = document.getElementById("blk-state");
-      blkEl.textContent = on ? "BLOCKING ON" : "BLOCKING OFF";
+      blkEl.textContent = on ? "ĐANG BẬT CHẶN (ON)" : "ĐANG TẮT (OFF)";
       blkEl.className = `mt-0.5 font-mono text-sm font-semibold ${on ? "text-[#059669]" : "text-[#D97706]"}`;
 
       const miniEl = document.getElementById("blk-state-mini");
-      miniEl.textContent = on ? "ON" : "OFF";
+      miniEl.textContent = on ? "BẬT" : "TẮT";
       miniEl.className = on ? "text-[#059669]" : "text-[#D97706]";
 
       document.getElementById("blk-count").textContent = s.wire_proxy?.blocked_count ?? 0;
@@ -154,9 +154,9 @@
         <tr class="hover:bg-zinc-800/50">
           <td class="px-3 py-2 text-zinc-400">#${h.id}</td>
           <td class="px-3 py-2 text-zinc-300">${escapeHtml(h.sent_at.replace("T", " ").slice(0, 19))}</td>
-          <td class="px-3 py-2">${h.seen_in_pgaudit ? '<span class="text-[#059669]">YES</span>' : '<span class="text-[#DC2626]">NO</span>'}</td>
+          <td class="px-3 py-2">${h.seen_in_pgaudit ? '<span class="text-[#059669]">CÓ</span>' : '<span class="text-[#DC2626]">KHÔNG</span>'}</td>
           <td class="px-3 py-2"><span class="rounded-[2px] border px-1.5 py-0.5 text-[10px] font-semibold ${h.status === 'ONLINE' ? 'border-emerald-500/20 bg-emerald-500/10 text-[#059669]' : 'border-red-500/25 bg-red-500/10 text-[#DC2626]'}">${escapeHtml(h.status)}</span></td>
-        </tr>`).join("") || '<tr><td colspan="4" class="px-3 py-4 text-center font-sans text-zinc-500">Waiting for first heartbeat canary...</td></tr>';
+        </tr>`).join("") || '<tr><td colspan="4" class="px-3 py-4 text-center font-sans text-zinc-500">Đang chờ lượt kiểm tra Canary đầu tiên...</td></tr>';
     }
     if (anRes.ok) {
       const an = await anRes.json();
@@ -167,7 +167,7 @@
           <td class="max-w-xs truncate px-3 py-2 text-zinc-400">${escapeHtml(a.curr_hmac)}</td>
           <td class="max-w-xs truncate px-3 py-2 text-zinc-200">${escapeHtml(a.anchor_hmac)}</td>
           <td class="px-3 py-2 text-zinc-400">${escapeHtml(a.timestamp_utc)}</td>
-        </tr>`).join("") || '<tr><td colspan="5" class="px-3 py-4 text-center font-sans text-zinc-500">No anchors written yet (every 100 events or 5 min).</td></tr>';
+        </tr>`).join("") || '<tr><td colspan="5" class="px-3 py-4 text-center font-sans text-zinc-500">Chưa có mốc Anchor nào được ghi (tự động mỗi 100 bản ghi hoặc 5 phút).</td></tr>';
     }
     if (rlRes.ok) {
       const cfg = await rlRes.json();
@@ -199,7 +199,7 @@
     const ok = v.status === "VALID";
 
     const chainStrip = document.getElementById("ms-chain-status");
-    chainStrip.textContent = v.status;
+    chainStrip.textContent = ok ? "HỢP LỆ (VALID)" : "BỊ GIẢ MẠO (TAMPERED)";
     chainStrip.className = `mt-0.5 font-mono text-sm font-semibold tabular-nums ${ok ? "text-[#059669]" : "text-[#DC2626]"}`;
     document.getElementById("ms-verified-events").textContent = `${v.verified_events} / ${v.total_events}`;
     document.getElementById("ms-verified-anchors").textContent = `${v.verified_anchors} / ${v.total_anchors}`;
@@ -214,8 +214,8 @@
     }
     banner.innerHTML = `
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="font-mono text-sm font-semibold ${ok ? 'text-[#059669]' : 'text-[#DC2626]'}">STATUS: ${escapeHtml(v.status)}</div>
-        <div class="font-mono text-xs tabular-nums text-zinc-300">Verified Events: ${v.verified_events}/${v.total_events} | Anchors: ${v.verified_anchors}/${v.total_anchors}</div>
+        <div class="font-mono text-sm font-semibold ${ok ? 'text-[#059669]' : 'text-[#DC2626]'}">TRẠNG THÁI: ${ok ? 'HỢP LỆ (VALID)' : 'BỊ GIẢ MẠO (TAMPERED)'}</div>
+        <div class="font-mono text-xs tabular-nums text-zinc-300">Sự kiện hợp lệ: ${v.verified_events}/${v.total_events} | Mốc Anchor: ${v.verified_anchors}/${v.total_anchors}</div>
       </div>${details}`;
     await loadControlState();
     refreshTopStatus();
