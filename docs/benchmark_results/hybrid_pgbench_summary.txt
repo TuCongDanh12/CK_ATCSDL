@@ -1,0 +1,4 @@
+01_baseline: TPS=969.69 +/- 106.98 | drop=0.00% | avg=10.418ms | p95=23.103ms | log=0.06 MB/min
+02_pgaudit_write: TPS=735.55 +/- 181.01 | drop=24.15% | avg=14.562ms | p95=30.049ms | log=41.60 MB/min
+03_pgaudit_full: TPS=595.01 +/- 34.62 | drop=38.64% | avg=16.853ms | p95=38.112ms | log=42.35 MB/min
+04_hybrid_proxy: TPS=278.62 +/- 94.29 | drop=71.27% | avg=40.685ms | p95=64.382ms | log=16.71 MB/min

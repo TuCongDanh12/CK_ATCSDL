@@ -1,0 +1,14 @@
+{
+  "total_events_tested": 1100,
+  "actual_positive": 100,
+  "actual_negative": 1000,
+  "TP": 100,
+  "FP": 0,
+  "FN": 0,
+  "TN": 1000,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1_score": 1.0,
+  "avg_latency_ms": 801.97,
+  "p95_latency_ms": 2221.21
+}

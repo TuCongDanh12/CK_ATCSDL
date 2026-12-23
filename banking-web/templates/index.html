@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Core Banking — banking-web</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 2rem auto; max-width: 1080px; padding: 0 1rem; background: #f8fafc; color: #0f172a; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.25rem; margin-bottom: 1.25rem; }
+    .warn { background: #fef2f2; border-color: #fecaca; }
+    .badge { display: inline-block; background: #dc2626; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .msg { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 10px 14px; border-radius: 8px; margin-bottom: 1rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f1f5f9; }
+    input, button { padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; }
+    button { background: #2563eb; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+    form.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  </style>
+</head>
+<body>
+  <h1>Mini Core Banking Portal (<code>banking-web</code>)</h1>
+  <p>Connected via <code>dam-proxy (172.28.0.15:5433)</code> as <code>app_svc</code> (<code>application_name=banking_web</code>). PCI-DSS 3.3.1 compliant: no CVV/CVC stored or displayed.</p>
+
+  {% if msg %}
+  <div class="msg">{{ msg }}</div>
+  {% endif %}
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; margin-bottom:1.25rem;">
+    <div class="card" style="margin-bottom:0;">
+      <div style="font-size:0.78rem; color:#64748b; font-weight:600;">CUSTOMERS</div>
+      <div style="font-size:1.5rem; font-weight:700;">{{ overview.customers }}</div>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div style="font-size:0.78rem; color:#64748b; font-weight:600;">ACCOUNTS</div>
+      <div style="font-size:1.5rem; font-weight:700;">{{ overview.accounts }}</div>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div style="font-size:0.78rem; color:#64748b; font-weight:600;">MASKED CARDS (NO CVV)</div>
+      <div style="font-size:1.5rem; font-weight:700;">{{ overview.cards }}</div>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div style="font-size:0.78rem; color:#64748b; font-weight:600;">TRANSACTIONS</div>
+      <div style="font-size:1.5rem; font-weight:700;">{{ overview.transactions }}</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>1. Customer &amp; Account Lookup (Parameterized, LIMIT 10)</h2>
+    <form class="row" action="/" method="get">
+      <input name="q" value="{{ q }}" placeholder="Enter CCCD (e.g. 001202012345) or name..." style="min-width: 300px;" />
+      <button type="submit">Search</button>
+      <a href="/">Reset</a>
+    </form>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Full Name</th><th>CCCD</th><th>Account No</th><th>Balance (VND)</th><th>Masked Card</th></tr>
+      </thead>
+      <tbody>
+        {% for c in customers %}
+        <tr>
+          <td>{{ c.id }}</td>
+          <td>{{ c.full_name }}</td>
+          <td><code>{{ c.cccd }}</code></td>
+          <td><code>{{ c.account_no }}</code></td>
+          <td>{{ "{:,.0f}".format(c.balance) }}</td>
+          <td><code>{{ c.card_masked }}</code></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>2. Internal Fund Transfer (calls Stored Function <code>fn_transfer_funds()</code>)</h2>
+    <form class="row" action="/transfer" method="post">
+      <input name="from_account_no" value="1000000001" placeholder="From Account" required />
+      <input name="to_account_no" value="1000000002" placeholder="To Account" required />
+      <input name="amount" type="number" step="1000" min="1000" value="100000" placeholder="Amount" required />
+      <input name="note" value="Chuyen khoan noi bo" placeholder="Note" />
+      <button type="submit">Execute fn_transfer_funds()</button>
+    </form>
+
+    <h3 style="margin-top: 1.25rem;">Recent Transactions</h3>
+    <table>
+      <thead>
+        <tr><th>Tx ID</th><th>From</th><th>To</th><th>Amount</th><th>Note</th><th>Created At</th></tr>
+      </thead>
+      <tbody>
+        {% for tx in transactions %}
+        <tr>
+          <td>#{{ tx.id }}</td>
+          <td><code>{{ tx.from_account }}</code></td>
+          <td><code>{{ tx.to_account }}</code></td>
+          <td>{{ "{:,.0f}".format(tx.amount) }}</td>
+          <td>{{ tx.note }}</td>
+          <td>{{ tx.created_at }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card warn">
+    <h2><span class="badge">DEMO ONLY — SQLi</span> Vulnerable Search Endpoint (<code>TC06</code>)</h2>
+    <form class="row" action="/demo/sqli-search" method="get" target="_blank">
+      <input name="name" placeholder="Try: ' OR 1=1 --" style="min-width: 300px;" />
+      <button type="submit">Run Vulnerable SQLi Search</button>
+    </form>
+  </div>
+</body>
+</html>

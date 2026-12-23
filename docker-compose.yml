@@ -1,0 +1,190 @@
+services:
+  target-pg:
+    build:
+      context: ./target-pg
+      dockerfile: Dockerfile
+    container_name: target-pg
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${TARGET_DB_NAME}
+      POSTGRES_USER: ${TARGET_DB_ADMIN_USER}
+      POSTGRES_PASSWORD: ${TARGET_DB_ADMIN_PASSWORD}
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+      TARGET_APP_USER: ${TARGET_APP_USER}
+      TARGET_APP_PASSWORD: ${TARGET_APP_PASSWORD}
+      TARGET_DBA_USER: ${TARGET_DBA_USER}
+      TARGET_DBA_PASSWORD: ${TARGET_DBA_PASSWORD}
+      TARGET_REPORT_USER: ${TARGET_REPORT_USER}
+      TARGET_REPORT_PASSWORD: ${TARGET_REPORT_PASSWORD}
+      TARGET_CANARY_USER: ${TARGET_CANARY_USER}
+      TARGET_CANARY_PASSWORD: ${TARGET_CANARY_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - target_pgdata:/var/lib/postgresql/data
+      - pg_logs:/var/log/postgresql
+    networks:
+      dam_net:
+        ipv4_address: 172.28.0.20
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${TARGET_DB_ADMIN_USER} -d ${TARGET_DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  dam-proxy:
+    build:
+      context: ./dam-proxy
+      dockerfile: Dockerfile
+    container_name: dam-proxy
+    restart: unless-stopped
+    depends_on:
+      target-pg:
+        condition: service_healthy
+    environment:
+      PROXY_LISTEN_HOST: ${PROXY_LISTEN_HOST:-0.0.0.0}
+      PROXY_LISTEN_PORT: ${PROXY_LISTEN_PORT:-5433}
+      PROXY_CONTROL_PORT: 8081
+      TARGET_DB_HOST: 172.28.0.20
+      TARGET_DB_PORT: 5432
+      DAM_ENGINE_INTERNAL_URL: ${DAM_ENGINE_INTERNAL_URL:-http://172.28.0.40:8080}
+      INLINE_BLOCKING_DEFAULT: ${INLINE_BLOCKING_DEFAULT:-false}
+    ports:
+      - "5433:5433"
+    networks:
+      dam_net:
+        ipv4_address: 172.28.0.15
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/status')\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  banking-web:
+    build:
+      context: ./banking-web
+      dockerfile: Dockerfile
+    container_name: banking-web
+    restart: unless-stopped
+    depends_on:
+      dam-proxy:
+        condition: service_healthy
+    environment:
+      BANKING_DB_HOST: 172.28.0.15
+      BANKING_DB_PORT: 5433
+      TARGET_DB_NAME: ${TARGET_DB_NAME}
+      TARGET_APP_USER: ${TARGET_APP_USER}
+      TARGET_APP_PASSWORD: ${TARGET_APP_PASSWORD}
+    ports:
+      - "${BANKING_WEB_PORT:-8001}:8001"
+    networks:
+      dam_net:
+        ipv4_address: 172.28.0.10
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health')\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  vault-pg:
+    image: postgres:16-bookworm
+    container_name: vault-pg
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${VAULT_DB_NAME}
+      POSTGRES_USER: ${VAULT_DB_USER}
+      POSTGRES_PASSWORD: ${VAULT_DB_PASSWORD}
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+    ports:
+      - "5434:5432"
+    volumes:
+      - vault_pgdata:/var/lib/postgresql/data
+    networks:
+      dam_net:
+        ipv4_address: 172.28.0.30
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${VAULT_DB_USER} -d ${VAULT_DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  dam-engine:
+    build:
+      context: ./dam-engine
+      dockerfile: Dockerfile
+    container_name: dam-engine
+    restart: unless-stopped
+    depends_on:
+      target-pg:
+        condition: service_healthy
+      vault-pg:
+        condition: service_healthy
+      dam-proxy:
+        condition: service_healthy
+    environment:
+      VAULT_DB_HOST: 172.28.0.30
+      VAULT_DB_PORT: 5432
+      VAULT_DB_NAME: ${VAULT_DB_NAME}
+      VAULT_DB_USER: ${VAULT_DB_USER}
+      VAULT_DB_PASSWORD: ${VAULT_DB_PASSWORD}
+      TARGET_DB_HOST: 172.28.0.20
+      TARGET_DB_PORT: 5432
+      TARGET_DB_NAME: ${TARGET_DB_NAME}
+      TARGET_CANARY_USER: ${TARGET_CANARY_USER}
+      TARGET_CANARY_PASSWORD: ${TARGET_CANARY_PASSWORD}
+      HMAC_SECRET_KEY: ${HMAC_SECRET_KEY}
+      ANCHOR_INTERVAL_EVENTS: ${ANCHOR_INTERVAL_EVENTS:-100}
+      ANCHOR_INTERVAL_SECONDS: ${ANCHOR_INTERVAL_SECONDS:-300}
+      ANCHOR_FILE_PATH: ${ANCHOR_FILE_PATH:-/anchor/anchors.jsonl}
+      LOG_FILE_PATH: ${LOG_FILE_PATH:-/var/log/postgresql/postgresql.log}
+      CANARY_INTERVAL_SECONDS: ${CANARY_INTERVAL_SECONDS:-10}
+      CANARY_GAP_THRESHOLD_SECONDS: ${CANARY_GAP_THRESHOLD_SECONDS:-25}
+      CORRELATOR_WINDOW_SECONDS: ${CORRELATOR_WINDOW_SECONDS:-2.0}
+      PROXY_CONTROL_URL: http://172.28.0.15:8081
+    volumes:
+      - pg_logs:/var/log/postgresql:ro
+      - anchor_store:/anchor
+      - ./dam-engine/rules_config.yaml:/app/rules_config.yaml
+    networks:
+      dam_net:
+        ipv4_address: 172.28.0.40
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health')\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  dam-console:
+    build:
+      context: ./dam-console
+      dockerfile: Dockerfile
+    container_name: dam-console
+    restart: unless-stopped
+    depends_on:
+      dam-engine:
+        condition: service_healthy
+    environment:
+      DAM_ENGINE_INTERNAL_URL: http://172.28.0.40:8080
+    ports:
+      - "${DAM_CONSOLE_PORT:-8000}:8000"
+    networks:
+      dam_net:
+        ipv4_address: 172.28.0.50
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  target_pgdata:
+  pg_logs:
+  vault_pgdata:
+  anchor_store:
+
+networks:
+  dam_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24

@@ -1,0 +1,5 @@
+=== Experiment 1: Log Volume per 1,000 Transactions ===
+1_log_statement_all: target_pg_log=171.13 KB | vault_pg_delta=0.00 KB | combined=171.13 KB
+2_pgaudit_only: target_pg_log=224.25 KB | vault_pg_delta=80.00 KB | combined=304.25 KB
+3_wire_proxy_only: target_pg_log=1.91 KB | vault_pg_delta=104.00 KB | combined=105.91 KB
+4_hybrid_pgaudit_proxy: target_pg_log=227.12 KB | vault_pg_delta=104.00 KB | combined=331.12 KB

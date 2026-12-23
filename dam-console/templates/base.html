@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAM Console — Database Activity Monitoring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body {
+      font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+      background-color: #09090B;
+      color: #E4E4E7;
+    }
+    code, pre, .font-mono {
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    .tabular-nums, table, th, td {
+      font-variant-numeric: tabular-nums;
+    }
+    * {
+      box-shadow: none !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#09090B] text-zinc-200 antialiased">
+  <header class="sticky top-0 z-30 border-b border-[#27272A] bg-[#111113]">
+    <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-2.5">
+      <!-- Brand + Navigation -->
+      <div class="flex flex-wrap items-center gap-6">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-7 w-7 items-center justify-center rounded border border-[#27272A] bg-[#09090B] text-zinc-300">
+            <!-- Lucide shield (15px, stroke-width 1.5) -->
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="text-xs font-semibold tracking-wider text-zinc-100 uppercase">DAM Console</div>
+            <div class="font-mono text-[11px] text-zinc-500">PG16 + pgaudit + Wire Proxy v3</div>
+          </div>
+        </div>
+
+        <nav class="flex items-center gap-1 text-xs font-medium">
+          <a href="/stream" class="inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 {{ 'border-[#27272A] bg-zinc-800/80 text-zinc-100' if active_page == 'stream' else 'border-transparent text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-200' }}">
+            <!-- Lucide activity (14px, stroke-width 1.5) -->
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>
+            </svg>
+            <span>Activity Stream</span>
+          </a>
+          <a href="/alerts" class="inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 {{ 'border-[#27272A] bg-zinc-800/80 text-zinc-100' if active_page == 'alerts' else 'border-transparent text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-200' }}">
+            <!-- Lucide alert-triangle (14px, stroke-width 1.5) -->
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>
+            </svg>
+            <span>Alert Center</span>
+            <span id="nav-new-alerts" class="hidden rounded-[2px] border border-red-500/25 bg-red-500/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-[#DC2626]">0</span>
+          </a>
+          <a href="/integrity" class="inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 {{ 'border-[#27272A] bg-zinc-800/80 text-zinc-100' if active_page == 'integrity' else 'border-transparent text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-200' }}">
+            <!-- Lucide lock (14px, stroke-width 1.5) -->
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <span>Log Integrity &amp; Control</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Dual-Channel Health Status Badges -->
+      <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] tabular-nums">
+        <span id="badge-pgaudit" class="inline-flex items-center gap-1.5 rounded-[2px] border border-[#27272A] bg-[#09090B] px-2 py-1 font-medium text-zinc-400">
+          <span class="h-1.5 w-1.5 rounded-full bg-zinc-500"></span>
+          <span>PGAUDIT: ...</span>
+        </span>
+        <span id="badge-proxy" class="inline-flex items-center gap-1.5 rounded-[2px] border border-[#27272A] bg-[#09090B] px-2 py-1 font-medium text-zinc-400">
+          <span class="h-1.5 w-1.5 rounded-full bg-zinc-500"></span>
+          <span>PROXY: ...</span>
+        </span>
+        <span id="badge-vault" class="inline-flex items-center gap-1.5 rounded-[2px] border border-[#27272A] bg-[#09090B] px-2 py-1 font-medium text-zinc-400">
+          <span>VAULT: ...</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-[1440px] px-4 py-4">
+    {% block content %}{% endblock %}
+  </main>
+
+  <script>
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function refreshTopStatus() {
+      try {
+        const res = await fetch("/api/v1/status");
+        if (!res.ok) return;
+        const s = await res.json();
+
+        const pgEl = document.getElementById("badge-pgaudit");
+        const pgStatus = s.pgaudit_heartbeat?.status || "UNKNOWN";
+        const pgOk = pgStatus === "ONLINE";
+        pgEl.className = pgOk
+          ? "inline-flex items-center gap-1.5 rounded-[2px] border border-emerald-500/20 bg-emerald-500/10 px-2 py-1 font-medium text-[#059669]"
+          : "inline-flex items-center gap-1.5 rounded-[2px] border border-red-500/25 bg-red-500/10 px-2 py-1 font-medium text-[#DC2626]";
+        pgEl.innerHTML = `<span class="h-1.5 w-1.5 rounded-full ${pgOk ? 'bg-[#059669]' : 'bg-[#DC2626]'}"></span><span>PGAUDIT: ${escapeHtml(pgStatus)}</span>`;
+
+        const pxEl = document.getElementById("badge-proxy");
+        const pxOk = s.wire_proxy?.status === "ONLINE";
+        const blk = Boolean(s.wire_proxy?.inline_blocking);
+        pxEl.className = !pxOk
+          ? "inline-flex items-center gap-1.5 rounded-[2px] border border-red-500/25 bg-red-500/10 px-2 py-1 font-medium text-[#DC2626]"
+          : (blk
+            ? "inline-flex items-center gap-1.5 rounded-[2px] border border-emerald-500/20 bg-emerald-500/10 px-2 py-1 font-medium text-[#059669]"
+            : "inline-flex items-center gap-1.5 rounded-[2px] border border-amber-500/25 bg-amber-500/10 px-2 py-1 font-medium text-[#D97706]");
+        pxEl.innerHTML = `<span class="h-1.5 w-1.5 rounded-full ${!pxOk ? 'bg-[#DC2626]' : (blk ? 'bg-[#059669]' : 'bg-[#D97706]')}"></span><span>PROXY: ${pxOk ? 'ONLINE' : 'OFFLINE'} | BLK ${blk ? 'ON' : 'OFF'}</span>`;
+
+        const vtEl = document.getElementById("badge-vault");
+        const vtOk = s.vault_pg === "ONLINE";
+        vtEl.className = vtOk
+          ? "inline-flex items-center gap-1.5 rounded-[2px] border border-emerald-500/20 bg-emerald-500/10 px-2 py-1 font-medium text-[#059669]"
+          : "inline-flex items-center gap-1.5 rounded-[2px] border border-red-500/25 bg-red-500/10 px-2 py-1 font-medium text-[#DC2626]";
+        vtEl.innerHTML = `<span class="h-1.5 w-1.5 rounded-full ${vtOk ? 'bg-[#059669]' : 'bg-[#DC2626]'}"></span><span>VAULT: ${escapeHtml(s.vault_pg || 'UNKNOWN')}</span>`;
+
+        const badge = document.getElementById("nav-new-alerts");
+        if (s.new_alerts_count > 0) {
+          badge.textContent = s.new_alerts_count;
+          badge.classList.remove("hidden");
+        } else {
+          badge.classList.add("hidden");
+        }
+
+        if (typeof window.onStatusUpdated === "function") {
+          window.onStatusUpdated(s);
+        }
+      } catch (e) {}
+    }
+
+    refreshTopStatus();
+    setInterval(refreshTopStatus, 2500);
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

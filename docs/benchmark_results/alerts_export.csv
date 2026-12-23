@@ -1,0 +1,152 @@
+id,event_id,rule_id,rule_name,severity,compliance,mitre_attack,status,note,detection_latency_ms,description,created_at
+1,2151,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,42.05,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.249835+00:00
+2,2151,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,42.23,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.249840+00:00
+3,2152,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,38.68,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.263526+00:00
+4,2152,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,38.78,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.263530+00:00
+5,2153,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,37.46,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.278856+00:00
+6,2153,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,37.61,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.278860+00:00
+7,2154,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,32.73,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.293693+00:00
+8,2154,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,33.62,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.293716+00:00
+9,2155,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,27.15,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.307208+00:00
+10,2155,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,27.27,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.307213+00:00
+11,2156,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,18.41,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.324675+00:00
+12,2156,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,18.57,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.324680+00:00
+13,2157,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,243.6,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.572289+00:00
+14,2157,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,243.78,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.572292+00:00
+15,2158,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,235.98,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.589186+00:00
+16,2158,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,236.16,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.589192+00:00
+17,2159,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,227.0,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.605676+00:00
+18,2159,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,227.24,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.605680+00:00
+19,2160,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,215.51,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.618917+00:00
+20,2160,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,215.62,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.618921+00:00
+21,2161,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,196.65,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.635378+00:00
+22,2161,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,196.85,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.635384+00:00
+23,2162,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,192.04,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.657344+00:00
+24,2162,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,192.17,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.657347+00:00
+25,2163,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,181.71,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.678365+00:00
+26,2163,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,181.86,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.678370+00:00
+27,2164,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,169.69,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.697607+00:00
+28,2164,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,169.83,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.697611+00:00
+29,2165,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,159.64,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.715862+00:00
+30,2165,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,159.82,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.715868+00:00
+31,2166,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,147.6,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.733065+00:00
+32,2166,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,147.75,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.733068+00:00
+33,2167,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,138.78,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.752421+00:00
+34,2167,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,138.9,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.752425+00:00
+35,2168,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,128.91,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.768996+00:00
+36,2168,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,129.03,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.769000+00:00
+37,2169,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,116.63,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.785203+00:00
+38,2169,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,116.75,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.785207+00:00
+39,2170,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,107.76,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.801357+00:00
+40,2170,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,107.89,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.801361+00:00
+41,2171,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,97.22,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.821396+00:00
+42,2171,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,97.41,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.821400+00:00
+43,2172,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,90.44,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.839903+00:00
+44,2172,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,90.64,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.839908+00:00
+45,2173,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,86.47,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.860518+00:00
+46,2173,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,86.65,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.860523+00:00
+47,2174,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,76.1,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.878442+00:00
+48,2174,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,76.22,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.878447+00:00
+49,2175,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,65.09,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.896611+00:00
+50,2175,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,65.21,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.896615+00:00
+51,2176,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,56.97,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.915767+00:00
+52,2176,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,57.1,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.915772+00:00
+53,2177,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,50.65,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.934426+00:00
+54,2177,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,50.8,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.934430+00:00
+55,2178,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,36.1,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.951203+00:00
+56,2178,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,36.25,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.951209+00:00
+57,2179,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,29.24,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.970026+00:00
+58,2179,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,29.37,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.970032+00:00
+59,2180,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,28.38,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:47.995760+00:00
+60,2180,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,28.62,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:47.995765+00:00
+61,2181,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,239.0,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:48.236673+00:00
+62,2181,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,239.11,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:48.236678+00:00
+63,2182,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,177.19,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:48.249477+00:00
+64,2182,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,177.3,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:48.249480+00:00
+65,2183,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,166.7,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:48.262365+00:00
+66,2183,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,166.82,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:48.262370+00:00
+67,2184,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,156.34,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:48.275430+00:00
+68,2184,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,156.46,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:48.275435+00:00
+69,2185,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,144.83,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:48.288620+00:00
+70,2185,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,144.94,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:48.288623+00:00
+71,2186,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,132.16,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:48.302606+00:00
+72,2186,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,132.27,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:48.302609+00:00
+73,2187,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,126.26,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:48.317447+00:00
+74,2187,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,126.37,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:48.317450+00:00
+75,2188,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,115.17,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:48.331097+00:00
+76,2188,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,115.28,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:48.331100+00:00
+77,2189,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,102.9,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:48.345039+00:00
+78,2189,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,103.05,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:48.345044+00:00
+79,2190,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,89.79,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:48.358236+00:00
+80,2190,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,89.91,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:48.358242+00:00
+81,2191,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,79.87,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:48.374225+00:00
+82,2191,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,79.98,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:48.374230+00:00
+83,2192,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,68.28,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:48.389190+00:00
+84,2192,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,68.51,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:48.389193+00:00
+85,2193,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,56.77,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:48.403865+00:00
+86,2193,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,56.9,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:48.403868+00:00
+87,2194,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,47.36,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:48.420278+00:00
+88,2194,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,47.52,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:48.420281+00:00
+89,2195,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,36.87,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:48.438031+00:00
+90,2195,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,37.09,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:48.438037+00:00
+91,2196,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,28.88,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:48.457168+00:00
+92,2196,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,29.0,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:48.457175+00:00
+93,2197,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,250.45,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:48.713927+00:00
+94,2197,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,250.69,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:48.713932+00:00
+95,2198,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,239.51,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:48.731693+00:00
+96,2198,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,239.7,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:48.731699+00:00
+97,2199,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,227.01,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:48.749504+00:00
+98,2199,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,227.2,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:48.749508+00:00
+99,2200,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,221.18,Bulk data exfiltration: 500 rows returned (threshold > 100) by 'app_svc'.,2026-12-23T17:21:48.772783+00:00
+100,2200,R06,SQL Syntax Anomaly & SQLi Probe,HIGH,PCI-DSS 10.2.1.4,T1190,NEW,,221.38,SQL Injection pattern (TAUTOLOGY) detected from 'app_svc'.,2026-12-23T17:21:48.772790+00:00
+101,2201,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2046.29,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:21:51.050093+00:00
+102,2202,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2060.33,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:21:51.550089+00:00
+103,2203,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2138.66,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:21:52.053441+00:00
+104,2204,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2236.22,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:21:52.553004+00:00
+105,2205,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2133.95,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:21:52.801080+00:00
+106,2206,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2083.39,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:21:53.060907+00:00
+107,2207,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2115.32,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:21:53.551252+00:00
+108,2208,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2254.84,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:21:54.052761+00:00
+109,2209,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2135.01,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:21:54.298030+00:00
+110,2210,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2030.14,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:21:54.557649+00:00
+111,2211,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2221.21,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:21:55.061085+00:00
+112,2212,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2225.83,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:21:55.551981+00:00
+113,2213,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2057.77,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:21:55.811835+00:00
+114,2214,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2146.16,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:21:56.313070+00:00
+115,2215,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2199.77,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:21:56.812019+00:00
+116,2216,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2208.35,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:21:57.315032+00:00
+117,2217,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2106.6,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:21:57.565516+00:00
+118,2218,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2029.44,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:21:57.814809+00:00
+119,2219,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2202.04,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:21:58.314617+00:00
+120,2220,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2104.32,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:21:58.569587+00:00
+121,2220,R02,Bulk Data Exfiltration,CRITICAL,PCI-DSS 10.2.1.1,"T1005, T1530",NEW,,2109.17,Fallback R02: Sensitive READ burst (20 queries/60s) by 'dba_ops'.,2026-12-23T17:21:58.569589+00:00
+122,2221,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2251.43,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:21:59.074347+00:00
+123,2222,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2121.08,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:21:59.321981+00:00
+124,2223,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2081.79,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:21:59.569751+00:00
+125,2224,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2225.54,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:00.074437+00:00
+126,2225,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2217.67,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:00.569571+00:00
+127,2226,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2143.95,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:00.822745+00:00
+128,2227,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2043.77,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:01.073845+00:00
+129,2228,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2149.97,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:01.572173+00:00
+130,2229,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2041.99,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:01.824631+00:00
+131,2230,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2257.43,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:02.329451+00:00
+132,2231,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2196.37,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:02.586373+00:00
+133,2232,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2152.04,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:02.831779+00:00
+134,2233,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2027.32,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:03.082300+00:00
+135,2234,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2218.14,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:03.581701+00:00
+136,2235,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2125.44,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:03.834514+00:00
+137,2236,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2018.57,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:04.081343+00:00
+138,2237,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2219.28,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:04.593205+00:00
+139,2238,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2098.12,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:04.830648+00:00
+140,2239,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2254.85,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:05.331464+00:00
+141,2240,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2159.66,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:05.583557+00:00
+142,2241,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2030.1,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:05.841839+00:00
+143,2242,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2201.34,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:06.352274+00:00
+144,2243,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2081.34,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:06.591868+00:00
+145,2244,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2217.67,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:07.091404+00:00
+146,2245,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2115.88,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:07.344032+00:00
+147,2246,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2237.25,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:07.843492+00:00
+148,2247,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2178.25,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:08.097573+00:00
+149,2248,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2044.76,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:08.347576+00:00
+150,2249,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2141.79,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:08.851464+00:00
+151,2250,R01,Direct DB Bypass / Rogue Client,HIGH,"PCI-DSS 10.2.1.1, 10.2.1.2",T1078,NEW,,2028.58,Direct DB bypass or unauthorized client 'psql' from 127.0.0.1 (user=dba_ops).,2026-12-23T17:22:09.098467+00:00

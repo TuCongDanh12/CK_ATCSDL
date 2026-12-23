@@ -1,0 +1,96 @@
+# ==============================================================================
+# Hybrid DAM Rule Engine & Whitelist Configuration (Reloadable via Console)
+# ==============================================================================
+
+proxy_ip: "172.28.0.15"
+
+whitelist:
+  app_identities:
+    - db_user: "app_svc"
+      client_ip: "172.28.0.10"
+      application_name: "banking_web"
+      allowed_objects:
+        - "customers"
+        - "accounts"
+        - "cards"
+        - "transactions"
+  ignored_apps:
+    - "pg_isready"
+    - "dam_bootstrap_init"
+    - "dam_canary"
+  sensitive_tables:
+    - "customers"
+    - "accounts"
+    - "cards"
+    - "transactions"
+
+blocked_ddl_patterns:
+  - "DROP TABLE"
+  - "DROP DATABASE"
+  - "DROP SCHEMA"
+  - "TRUNCATE"
+
+business_hours_utc:
+  enabled: true
+  start: "08:00"
+  end: "17:30"
+  monitored_users:
+    - "dba_ops"
+    - "report_user"
+
+rules:
+  R01:
+    name: "Direct DB Bypass / Rogue Client"
+    severity: "HIGH"
+    enabled: true
+    compliance: "PCI-DSS 10.2.1.1, 10.2.1.2"
+    mitre: "T1078"
+  R02:
+    name: "Bulk Data Exfiltration"
+    severity: "CRITICAL"
+    enabled: true
+    rows_threshold: 100
+    fallback_queries_per_min: 20
+    compliance: "PCI-DSS 10.2.1.1"
+    mitre: "T1005, T1530"
+  R03:
+    name: "Brute-Force / Credential Stuffing"
+    severity: "HIGH"
+    enabled: true
+    failures_threshold: 5
+    window_seconds: 60
+    compliance: "PCI-DSS 10.2.1.5"
+    mitre: "T1110"
+  R04:
+    name: "Privilege Escalation & Destructive DDL"
+    severity: "CRITICAL"
+    enabled: true
+    compliance: "PCI-DSS 10.2.1.2, 10.2.1.7"
+    mitre: "T1098, T1485"
+  R05:
+    name: "Off-Hours Database Access"
+    severity: "MEDIUM"
+    enabled: true
+    compliance: "PCI-DSS 10.4.1"
+    mitre: "T1078"
+  R06:
+    name: "SQL Syntax Anomaly & SQLi Probe"
+    severity: "HIGH"
+    enabled: true
+    syntax_errors_threshold: 3
+    window_seconds: 30
+    compliance: "PCI-DSS 10.2.1.4"
+    mitre: "T1190"
+  R07:
+    name: "Audit Tampering / Heartbeat Lost"
+    severity: "CRITICAL"
+    enabled: true
+    canary_gap_seconds: 25
+    compliance: "PCI-DSS 10.2.1.6, 10.3.2"
+    mitre: "T1562.001"
+  R08:
+    name: "Log Vault Integrity Tampering"
+    severity: "CRITICAL"
+    enabled: true
+    compliance: "PCI-DSS 10.3.1, 10.3.4"
+    mitre: "T1070"

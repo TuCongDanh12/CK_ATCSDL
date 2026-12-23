@@ -1,0 +1,314 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="space-y-3">
+  <!-- Header Row -->
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-base font-semibold tracking-tight text-zinc-100">Alert Center</h1>
+      <p class="text-xs text-zinc-500">Rules <span class="font-mono text-zinc-400">R01–R08</span> mapped to PCI-DSS v4.0.1 &amp; MITRE ATT&amp;CK with False Positive triage.</p>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="/api/v1/alerts/export" class="inline-flex items-center gap-1.5 rounded border border-[#27272A] bg-[#111113] px-2.5 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800/70">
+        <!-- Lucide download (14px, stroke-width 1.5) -->
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
+        </svg>
+        <span>Export CSV</span>
+      </a>
+      <button onclick="loadAlerts()" class="inline-flex items-center gap-1.5 rounded border border-[#27272A] bg-[#111113] px-2.5 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800/70">
+        <!-- Lucide refresh-cw (14px, stroke-width 1.5) -->
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>
+        </svg>
+        <span>Refresh</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Compact Horizontal Metrics Strip -->
+  <div class="grid grid-cols-2 divide-y divide-[#27272A] rounded border border-[#27272A] bg-[#111113] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+    <div class="px-3.5 py-2.5">
+      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Total Alerts (Crit / High)</div>
+      <div class="mt-0.5 font-mono text-sm font-semibold tabular-nums text-zinc-100">
+        <span id="st-total">0</span>
+        <span class="ml-1 text-xs font-normal text-zinc-400">(<span id="st-crit" class="text-[#DC2626]">0</span> CRIT, <span id="st-high" class="text-[#D97706]">0</span> HIGH)</span>
+      </div>
+    </div>
+    <div class="px-3.5 py-2.5">
+      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">New Unresolved</div>
+      <div id="st-new" class="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[#DC2626]">0</div>
+    </div>
+    <div class="px-3.5 py-2.5">
+      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Detection Latency (Avg / p95)</div>
+      <div class="mt-0.5 font-mono text-sm font-semibold tabular-nums text-zinc-100"><span id="st-avg">0</span> / <span id="st-p95">0</span> <span class="text-xs font-normal text-zinc-500">ms</span></div>
+    </div>
+    <div class="px-3.5 py-2.5">
+      <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">False Positive Rate</div>
+      <div class="mt-0.5 font-mono text-sm font-semibold tabular-nums text-zinc-100"><span id="st-fp">0</span>%</div>
+    </div>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="flex flex-wrap items-center gap-2 rounded border border-[#27272A] bg-[#111113] p-2.5 text-xs">
+    <select id="af-rule" onchange="loadAlerts()" class="rounded border border-[#27272A] bg-[#09090B] px-2.5 py-1.5 font-mono text-zinc-200 focus:border-zinc-500 focus:outline-none">
+      <option value="">All Rules (R01–R08)</option>
+      <option value="R01">R01 — Direct DB Bypass</option>
+      <option value="R02">R02 — Bulk Data Exfiltration</option>
+      <option value="R03">R03 — Brute-Force Login</option>
+      <option value="R04">R04 — Privilege Escalation / DDL</option>
+      <option value="R05">R05 — Off-Hours Access</option>
+      <option value="R06">R06 — SQLi / Syntax Anomaly</option>
+      <option value="R07">R07 — Audit Tampering / Canary Lost</option>
+      <option value="R08">R08 — Log Vault Integrity Tampering</option>
+    </select>
+    <select id="af-sev" onchange="loadAlerts()" class="rounded border border-[#27272A] bg-[#09090B] px-2.5 py-1.5 font-mono text-zinc-200 focus:border-zinc-500 focus:outline-none">
+      <option value="">Severity: All</option>
+      <option value="CRITICAL">CRITICAL</option>
+      <option value="HIGH">HIGH</option>
+      <option value="MEDIUM">MEDIUM</option>
+      <option value="LOW">LOW</option>
+    </select>
+    <select id="af-stat" onchange="loadAlerts()" class="rounded border border-[#27272A] bg-[#09090B] px-2.5 py-1.5 font-mono text-zinc-200 focus:border-zinc-500 focus:outline-none">
+      <option value="">Status: All</option>
+      <option value="NEW">NEW</option>
+      <option value="ACKNOWLEDGED">ACKNOWLEDGED</option>
+      <option value="FALSE_POSITIVE">FALSE_POSITIVE</option>
+      <option value="RESOLVED">RESOLVED</option>
+    </select>
+  </div>
+
+  <!-- High-Density Alerts Table -->
+  <div class="overflow-hidden rounded border border-[#27272A] bg-[#111113]">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs tabular-nums">
+        <thead class="border-b border-[#27272A] bg-[#09090B] text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+          <tr>
+            <th class="px-3 py-2">ID</th>
+            <th class="px-3 py-2">Created (UTC)</th>
+            <th class="px-3 py-2">Severity</th>
+            <th class="px-3 py-2">Rule</th>
+            <th class="px-3 py-2">Alert Description</th>
+            <th class="px-3 py-2">Evidence SQL</th>
+            <th class="px-3 py-2">Latency</th>
+            <th class="px-3 py-2">Status</th>
+          </tr>
+        </thead>
+        <tbody id="alerts-tbody" class="divide-y divide-[#27272A]"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Right Side Drawer for Alert Triage & Evidence -->
+<div id="alert-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/70" onclick="if(event.target===this) closeAlertDrawer()">
+  <div class="flex h-full w-full max-w-2xl flex-col border-l border-[#27272A] bg-[#111113]">
+    <div class="flex items-center justify-between border-b border-[#27272A] px-5 py-3">
+      <div>
+        <div id="ad-title" class="font-mono text-sm font-semibold text-zinc-100">Alert #</div>
+        <div id="ad-sub" class="font-mono text-[11px] text-zinc-400"></div>
+      </div>
+      <button onclick="closeAlertDrawer()" class="inline-flex items-center gap-1 rounded border border-[#27272A] bg-[#09090B] px-2.5 py-1 text-xs font-medium text-zinc-300 hover:bg-zinc-800/70 hover:text-zinc-100">
+        <!-- Lucide x (14px, stroke-width 1.5) -->
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+        </svg>
+        <span>Close</span>
+      </button>
+    </div>
+
+    <div class="flex-1 space-y-4 overflow-y-auto p-5 text-xs">
+      <div class="flex flex-wrap items-center gap-2" id="ad-badges"></div>
+
+      <div>
+        <div class="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-500">Alert Description</div>
+        <div id="ad-desc" class="rounded border border-[#27272A] bg-[#09090B] p-3 text-xs leading-relaxed text-zinc-200"></div>
+      </div>
+
+      <div id="ad-sql-wrap">
+        <div class="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-500">Evidence SQL (Masked)</div>
+        <pre id="ad-sql" class="overflow-x-auto whitespace-pre-wrap break-words rounded border border-[#27272A] bg-[#09090B] p-3 font-mono text-xs leading-relaxed text-zinc-200"></pre>
+      </div>
+
+      <div>
+        <div class="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-500">Threat Mapping &amp; Telemetry</div>
+        <div id="ad-meta" class="grid grid-cols-2 gap-x-4 gap-y-2 rounded border border-[#27272A] bg-[#09090B] p-3 font-mono tabular-nums"></div>
+      </div>
+
+      <div id="ad-raw-wrap" class="hidden">
+        <div class="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-500">Structured Evidence Payload</div>
+        <pre id="ad-raw" class="max-h-48 overflow-auto rounded border border-[#27272A] bg-[#09090B] p-3 font-mono text-[11px] text-zinc-400"></pre>
+      </div>
+
+      <div class="space-y-3 border-t border-[#27272A] pt-4">
+        <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Incident Triage</div>
+        <input id="ad-note" placeholder="Enter analyst triage note..." class="w-full rounded border border-[#27272A] bg-[#09090B] px-3 py-1.5 text-xs text-zinc-100 placeholder-zinc-500 focus:border-zinc-500 focus:outline-none" />
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="triageFromDrawer('ACKNOWLEDGED')" class="rounded border border-[#27272A] bg-[#09090B] px-3 py-1.5 text-xs font-medium text-[#D97706] hover:bg-zinc-800/70">Acknowledge</button>
+          <button onclick="triageFromDrawer('FALSE_POSITIVE')" class="rounded border border-[#27272A] bg-[#09090B] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800/70">Mark False Positive</button>
+          <button onclick="triageFromDrawer('RESOLVED')" class="rounded border border-[#27272A] bg-[#09090B] px-3 py-1.5 text-xs font-medium text-[#059669] hover:bg-zinc-800/70">Resolve</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const SEV_CLS = {
+    CRITICAL: "border-red-500/25 bg-red-500/10 text-[#DC2626]",
+    HIGH: "border-amber-500/25 bg-amber-500/10 text-[#D97706]",
+    MEDIUM: "border-amber-500/20 bg-amber-500/10 text-[#D97706]",
+    LOW: "border-[#27272A] bg-[#09090B] text-zinc-400",
+  };
+
+  const STAT_CLS = {
+    NEW: "border-red-500/25 bg-red-500/10 text-[#DC2626]",
+    ACKNOWLEDGED: "border-amber-500/25 bg-amber-500/10 text-[#D97706]",
+    FALSE_POSITIVE: "border-[#27272A] bg-[#09090B] text-zinc-400",
+    RESOLVED: "border-emerald-500/20 bg-emerald-500/10 text-[#059669]",
+  };
+
+  let alertMap = {};
+  let activeAlertId = null;
+
+  async function loadAlerts() {
+    const qs = new URLSearchParams();
+    const r = document.getElementById("af-rule").value;
+    const s = document.getElementById("af-sev").value;
+    const st = document.getElementById("af-stat").value;
+    if (r) qs.set("rule_id", r);
+    if (s) qs.set("severity", s);
+    if (st) qs.set("status", st);
+
+    const [alRes, stRes] = await Promise.all([
+      fetch(`/api/v1/alerts?${qs.toString()}`),
+      fetch("/api/v1/alerts/stats"),
+    ]);
+    if (stRes.ok) {
+      const stats = await stRes.json();
+      document.getElementById("st-total").textContent = stats.total;
+      document.getElementById("st-crit").textContent = stats.by_severity.CRITICAL;
+      document.getElementById("st-high").textContent = stats.by_severity.HIGH;
+      document.getElementById("st-new").textContent = stats.by_status.NEW;
+      document.getElementById("st-avg").textContent = stats.avg_latency_ms;
+      document.getElementById("st-p95").textContent = stats.p95_latency_ms;
+      document.getElementById("st-fp").textContent = stats.fp_rate_percent;
+    }
+    if (!alRes.ok) return;
+    const data = await alRes.json();
+    const tbody = document.getElementById("alerts-tbody");
+    alertMap = {};
+
+    if (!data.items.length) {
+      tbody.innerHTML = '<tr><td colspan="8" class="px-3 py-8 text-center text-xs text-zinc-500">No alerts match the active filters.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = data.items.map(a => {
+      alertMap[a.id] = a;
+      const sevCls = SEV_CLS[a.severity] || SEV_CLS.HIGH;
+      const statCls = STAT_CLS[a.status] || STAT_CLS.NEW;
+      const sqlText = a.evidence?.masked_sql || "—";
+      const created = String(a.created_at || "").replace("T", " ").slice(0, 19);
+
+      return `
+        <tr onclick="openAlertDrawer(${a.id})" class="cursor-pointer hover:bg-zinc-800/50">
+          <td class="whitespace-nowrap px-3 py-2 font-mono text-zinc-500">#${a.id}</td>
+          <td class="whitespace-nowrap px-3 py-2 font-mono text-zinc-400">${escapeHtml(created)}</td>
+          <td class="whitespace-nowrap px-3 py-2"><span class="rounded-[2px] border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${sevCls}">${escapeHtml(a.severity)}</span></td>
+          <td class="whitespace-nowrap px-3 py-2 font-mono"><span class="rounded-[2px] border border-[#27272A] bg-[#09090B] px-1.5 py-0.5 text-[11px] font-medium text-zinc-200">${escapeHtml(a.rule_id)}</span></td>
+          <td class="max-w-sm truncate px-3 py-2 text-zinc-200"><span class="font-medium text-zinc-100">${escapeHtml(a.rule_name)}</span> <span class="text-zinc-400">— ${escapeHtml(a.description)}</span></td>
+          <td class="max-w-xs truncate px-3 py-2 font-mono text-zinc-400">${escapeHtml(sqlText)}</td>
+          <td class="whitespace-nowrap px-3 py-2 font-mono text-zinc-400">${a.detection_latency_ms !== null && a.detection_latency_ms !== undefined ? `${a.detection_latency_ms} ms` : "—"}</td>
+          <td class="whitespace-nowrap px-3 py-2"><span class="rounded-[2px] border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${statCls}">${escapeHtml(a.status)}</span></td>
+        </tr>`;
+    }).join("");
+
+    if (activeAlertId && alertMap[activeAlertId]) {
+      renderAlertDrawer(alertMap[activeAlertId]);
+    }
+  }
+
+  function renderAlertDrawer(a) {
+    document.getElementById("ad-title").textContent = `Alert #${a.id} · ${a.rule_id} — ${a.rule_name}`;
+    document.getElementById("ad-sub").textContent = `Created ${a.created_at} | Event #${a.event_id ?? "N/A"}`;
+
+    const sevCls = SEV_CLS[a.severity] || SEV_CLS.HIGH;
+    const statCls = STAT_CLS[a.status] || STAT_CLS.NEW;
+    const badges = [
+      `<span class="rounded-[2px] border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${sevCls}">${escapeHtml(a.severity)}</span>`,
+      `<span class="rounded-[2px] border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${statCls}">${escapeHtml(a.status)}</span>`,
+    ];
+    if (a.compliance) badges.push(`<span class="rounded-[2px] border border-[#27272A] bg-[#09090B] px-1.5 py-0.5 font-mono text-[10px] text-zinc-300">${escapeHtml(a.compliance)}</span>`);
+    if (a.mitre_attack) badges.push(`<span class="rounded-[2px] border border-[#27272A] bg-[#09090B] px-1.5 py-0.5 font-mono text-[10px] text-zinc-300">MITRE ${escapeHtml(a.mitre_attack)}</span>`);
+    document.getElementById("ad-badges").innerHTML = badges.join("");
+
+    document.getElementById("ad-desc").textContent = a.description || "—";
+
+    const sqlWrap = document.getElementById("ad-sql-wrap");
+    if (a.evidence?.masked_sql) {
+      sqlWrap.classList.remove("hidden");
+      document.getElementById("ad-sql").textContent = a.evidence.masked_sql;
+    } else {
+      sqlWrap.classList.add("hidden");
+    }
+
+    document.getElementById("ad-meta").innerHTML = `
+      <div><span class="text-zinc-500">rule_id:</span> <span class="text-zinc-200">${escapeHtml(a.rule_id)}</span></div>
+      <div><span class="text-zinc-500">event_id:</span> <span class="text-zinc-200">${a.event_id ?? "N/A"}</span></div>
+      <div><span class="text-zinc-500">detection_latency_ms:</span> <span class="text-zinc-200">${a.detection_latency_ms ?? "—"}</span></div>
+      <div><span class="text-zinc-500">rows_affected:</span> <span class="text-zinc-200">${a.evidence?.rows_affected ?? "—"}</span></div>
+      <div><span class="text-zinc-500">compliance:</span> <span class="text-zinc-200">${escapeHtml(a.compliance || "—")}</span></div>
+      <div><span class="text-zinc-500">mitre_attack:</span> <span class="text-zinc-200">${escapeHtml(a.mitre_attack || "—")}</span></div>
+    `;
+
+    const rawWrap = document.getElementById("ad-raw-wrap");
+    if (a.evidence && Object.keys(a.evidence).length) {
+      rawWrap.classList.remove("hidden");
+      document.getElementById("ad-raw").textContent = JSON.stringify(a.evidence, null, 2);
+    } else {
+      rawWrap.classList.add("hidden");
+    }
+
+    document.getElementById("ad-note").value = a.note || "";
+  }
+
+  function openAlertDrawer(id) {
+    const a = alertMap[id];
+    if (!a) return;
+    activeAlertId = id;
+    renderAlertDrawer(a);
+    const d = document.getElementById("alert-drawer");
+    d.classList.remove("hidden");
+    d.classList.add("flex");
+  }
+
+  function closeAlertDrawer() {
+    activeAlertId = null;
+    const d = document.getElementById("alert-drawer");
+    d.classList.add("hidden");
+    d.classList.remove("flex");
+  }
+
+  async function triageFromDrawer(status) {
+    if (!activeAlertId) return;
+    const note = document.getElementById("ad-note").value || "";
+    await setAlertStatus(activeAlertId, status, note);
+  }
+
+  async function setAlertStatus(id, status, explicitNote) {
+    const note = explicitNote !== undefined ? explicitNote : (document.getElementById(`note-${id}`)?.value || "");
+    await fetch(`/api/v1/alerts/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status, note }),
+    });
+    await loadAlerts();
+    refreshTopStatus();
+  }
+
+  loadAlerts();
+  setInterval(loadAlerts, 3500);
+</script>
+{% endblock %}
